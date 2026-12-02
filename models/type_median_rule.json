@@ -1,0 +1,38 @@
+{
+  "overall_median_log": 3.1488,
+  "median_log_by_type": {
+    "Bug": 2.8551,
+    "Documentation": 2.5272,
+    "Enhancement Request": 3.4615,
+    "Epic": 5.2314,
+    "Improvement": 3.5871,
+    "New Feature": 4.4941,
+    "Question": 0.9338,
+    "Story": 3.1263,
+    "Sub-task": 2.4094,
+    "Suggestion": 4.2938,
+    "Support Request": 1.6743,
+    "Task": 3.045,
+    "Technical Debt": 5.808,
+    "Technical task": 2.7333,
+    "Wish": 3.1137
+  },
+  "training_issues_by_type": {
+    "Bug": 115343,
+    "Documentation": 103,
+    "Enhancement Request": 2252,
+    "Epic": 986,
+    "Improvement": 16409,
+    "New Feature": 5184,
+    "Question": 820,
+    "Story": 10269,
+    "Sub-task": 7704,
+    "Suggestion": 33494,
+    "Support Request": 1537,
+    "Task": 7353,
+    "Technical Debt": 16,
+    "Technical task": 644,
+    "Wish": 20
+  },
+  "note": "Types with fewer than 100 training issues have unreliable medians."
+}

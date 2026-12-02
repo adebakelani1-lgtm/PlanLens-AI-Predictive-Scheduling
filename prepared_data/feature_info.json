@@ -1,0 +1,69 @@
+{
+  "target": "Log_Resolution_Days",
+  "target_in_days": "Resolution_Days",
+  "id_columns": [
+    "Issue_ID",
+    "Issue_Key",
+    "Creation_Date"
+  ],
+  "categorical_features": [
+    "Type",
+    "Project_Name",
+    "Created_Weekday",
+    "Created_Month"
+  ],
+  "numeric_features": [
+    "Priority_Level",
+    "Story_Point"
+  ],
+  "binary_features": [
+    "Has_Priority",
+    "Has_Story_Point"
+  ],
+  "removed_for_leakage": [
+    "Status",
+    "Resolution_Date",
+    "Timespent",
+    "In_Progress_Minutes",
+    "Total_Effort_Minutes",
+    "Resolution_Time_Minutes",
+    "Sprint_Complete_Date",
+    "Assignee_ID",
+    "Sprint_ID",
+    "Sprint_Start_Date",
+    "Sprint_End_Date"
+  ],
+  "dropped_low_signal": [
+    "Project_Open_Issues"
+  ],
+  "min_signal_spearman": 0.02,
+  "split_date": "2017-06-19 13:31:30.200000",
+  "train_created_before": "2016-12-21 13:31:30.200000",
+  "gap_days": 180,
+  "censor_cutoff": "2019-10-24 22:13:07",
+  "bulk_close_limit": 50,
+  "min_work_minutes": 1,
+  "completed_statuses": [
+    "Closed",
+    "Done",
+    "Resolved",
+    "Complete"
+  ],
+  "priority_map": {
+    "Blocker": 1,
+    "Blocker - P1": 1,
+    "Highest": 1,
+    "Critical": 2,
+    "Critical - P2": 2,
+    "High": 2,
+    "Major": 3,
+    "Major - P3": 3,
+    "Medium": 3,
+    "Minor": 4,
+    "Minor - P4": 4,
+    "Low": 4,
+    "Trivial": 5,
+    "Trivial - P5": 5,
+    "Lowest": 5
+  }
+}

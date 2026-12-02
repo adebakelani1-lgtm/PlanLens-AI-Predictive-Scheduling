@@ -1,0 +1,14 @@
+# Raw data (59 MB) – download TAWOS separately, see README
+TAWOS_raw.csv
+# Personal study guides and backups
+1.pdf
+2.pdf
+3.pdf
+4.pdf
+5.pdf
+*_BACKUP_*.ipynb
+# Python / system
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store

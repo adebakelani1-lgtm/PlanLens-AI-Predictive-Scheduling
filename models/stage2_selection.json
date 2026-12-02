@@ -1,0 +1,17 @@
+{
+  "model": "Ridge regression (best regression model)",
+  "alpha": 1000.0,
+  "training_window": "all",
+  "features": [
+    "Type",
+    "Project_Name",
+    "Created_Weekday",
+    "Created_Month",
+    "Priority_Level",
+    "Has_Priority"
+  ],
+  "target": "Log_Resolution_Days",
+  "trained_on": "2002-04-24 to 2016-12-21",
+  "training_issues": 202134,
+  "recommended_predictor_by_tie_rule": "Type-median baseline"
+}

@@ -1,0 +1,130 @@
+{
+  "name": "AI Predictive Scheduling \u2013 issue resolution time",
+  "model": "Ridge regression inside a scikit-learn Pipeline",
+  "alpha": 1000.0,
+  "input_columns": [
+    "Type",
+    "Project_Name",
+    "Created_Weekday",
+    "Created_Month",
+    "Priority_Level",
+    "Has_Priority"
+  ],
+  "input_coding": {
+    "Created_Weekday": "0 = Monday ... 6 = Sunday",
+    "Created_Month": "1 = January ... 12 = December",
+    "Priority_Level": "1 = most urgent ... 5 = least urgent (see priority_map); empty = no priority",
+    "Has_Priority": "1 if a priority is given, else 0"
+  },
+  "output": "log(1 + days); days = expm1(prediction). This is a TYPICAL value (about half of the issues take longer), not an average: do not add predictions up for capacity planning.",
+  "buffer_factors": {
+    "type_rule": {
+      "P75": 6.93,
+      "P90": 26.68
+    },
+    "ridge": {
+      "P75": 6.16,
+      "P90": 21.14
+    }
+  },
+  "buffer_formula": "P75 plan days = (1 + predicted days) x P75 factor - 1. Learned on the training issues.",
+  "priority_map": {
+    "Blocker": 1,
+    "Blocker - P1": 1,
+    "Highest": 1,
+    "Critical": 2,
+    "Critical - P2": 2,
+    "High": 2,
+    "Major": 3,
+    "Major - P3": 3,
+    "Medium": 3,
+    "Minor": 4,
+    "Minor - P4": 4,
+    "Low": 4,
+    "Trivial": 5,
+    "Trivial - P5": 5,
+    "Lowest": 5
+  },
+  "known_categories": {
+    "Type": [
+      "Bug",
+      "Documentation",
+      "Enhancement Request",
+      "Epic",
+      "Improvement",
+      "New Feature",
+      "Question",
+      "Story",
+      "Sub-task",
+      "Suggestion",
+      "Support Request",
+      "Task",
+      "Technical Debt",
+      "Technical task",
+      "Wish"
+    ],
+    "Project_Name": [
+      "Alloy Framework",
+      "Apache Mesos",
+      "Apache Usergrid",
+      "Appcelerator Daemon",
+      "Appcelerator Studio",
+      "Aptana Studio",
+      "Atlassian Atlassian Software Server",
+      "Atlassian Bamboo",
+      "Atlassian Clover",
+      "Atlassian Confluence Cloud",
+      "Atlassian Confluence Server",
+      "Atlassian Crowd",
+      "Atlassian FishEye",
+      "Atlassian Jira Cloud",
+      "Atlassian Jira Server",
+      "Atlassian Software Cloud",
+      "Command-Line Interface",
+      "DotNetNuke Platform",
+      "Hyperledger Blockchain Explorer",
+      "Hyperledger Fabric",
+      "Hyperledger Sawtooth",
+      "Lsstcorp Data management",
+      "Lyrasis Dura Cloud",
+      "MongoDB Core Server",
+      "Moodle",
+      "Mule",
+      "Mule APIkit",
+      "Sonatype Nexus",
+      "Spring DataCass",
+      "Spring XD",
+      "The Mongo C++ driver",
+      "The Mongo Java driver",
+      "The MongoDB Engineering",
+      "The Titanium SDK",
+      "Titanium Mobile Platform"
+    ]
+  },
+  "trained_on": "2002-04-24 to 2016-12-21",
+  "training_issues": 202134,
+  "test_period": "2017-06-19 to 2019-10-24",
+  "test_results": {
+    "MAE_log": 1.525,
+    "MAE_days": 84.5,
+    "RMSE_days": 180.1,
+    "R2_log": 0.013,
+    "typical_error_factor": 4.6
+  },
+  "recommended_use": "Type-median rule for single issues, overall median for groups (Stage 3). The Ridge model is not better than these simple rules.",
+  "group_default_days": 22.3,
+  "limitations": [
+    "Trained on issues up to December 2016: retrain on recent data before real use.",
+    "A typical prediction is about 4.6 times too high or too low (test set).",
+    "New projects and issue types get no project or type effect.",
+    "Long issues (months or years) are planned much too short."
+  ],
+  "security_note": "joblib files can run code when they are loaded: only load model files from a trusted source.",
+  "versions": {
+    "python": "3.14.6",
+    "scikit-learn": "1.9.0",
+    "joblib": "1.5.3",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6"
+  }
+}
