@@ -129,7 +129,7 @@ def plan_recommendations(schedule):
     tips = []
     high = schedule[schedule["Risk level"] == "High"]
     if len(high):
-        tips.append(f"{len(high)} task(s) have a high overrun risk: {', '.join(high['Task'])}. Review them first.")
+        tips.append(f"{len(high)} {'task has' if len(high) == 1 else 'tasks have'} a high overrun risk: {', '.join(high['Task'])}. Review them first.")
     last_typical = schedule.loc[schedule["Typical end"].idxmax()]
     planned_end = schedule["Planned end"].max()
     if last_typical["Typical end"] > planned_end:
