@@ -76,6 +76,8 @@ A typical prediction is about 4.6× too long or too short, so the dashboard alwa
 
 ## Data and licence
 
+The code (notebooks, `app.py`, `scheduling_logic.py`, `predict_new_issue.py`) is released under the MIT License — see `LICENSE`.
+
 `prepared_data/` and the saved models are derived from the TAWOS dataset (Tawosi et al., MSR 2022,
 https://github.com/SOLAR-group/TAWOS), released under the Apache License 2.0 — see `LICENSE-DATA`.
 Assignee and other personal columns were removed; no personal data is used. The tool is not for employee monitoring.
