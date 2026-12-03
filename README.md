@@ -1,14 +1,20 @@
-# AI Predictive Scheduling
+# PlanLens – AI Predictive Scheduling
 
 Predicts how many calendar days a Jira task will take (from creation until done, including waiting time),
 estimates the risk that a task overruns its planned days, and shows it in a Streamlit dashboard with a Gantt chart
 and recommendations. Learned from 202,134 past Jira issues (TAWOS data) and tested once on 57,356 later issues.
 
+**Live demo:** https://55jghflsz2e8nf8486hehs.streamlit.app/
+**Team (MAI 104):** Adeebah (AI and data specialist), Husna (project manager), Maryam (documentation lead).
+
 ## Run the dashboard (Python 3.14)
 
 ```bash
+# 0. get the code
+git clone https://github.com/adebakelani1-lgtm/AI_Predictive_Scheduling.git
+cd AI_Predictive_Scheduling
 # 1. open a terminal in the project folder, then create a clean environment
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 # 2. install the packages
 pip install -r requirements.txt
@@ -20,6 +26,7 @@ Command-line prediction for one task:
 
 ```bash
 python predict_new_issue.py --help
+python predict_new_issue.py --type Bug --project Moodle --priority Major --date "2026-11-23 09:30"
 ```
 
 The dashboard and the command-line tool only need the `models/` folder (no database, no password).
@@ -54,3 +61,20 @@ Put it in the project folder to re-run notebook 01. Notebooks 02–05 run from `
 
 A typical prediction is about 4.6× too long or too short, so the dashboard always shows a range
 (typical and P75 days), not one date.
+
+## Limitations
+
+- Weak predictions for single tasks: a typical prediction is about 4.6× too long or too short (R² on the log scale 0.013).
+- Durations are calendar days from creation to done, including waiting time, not effort.
+- Learned from open-source Jira projects (training up to 2016, test 2017–2019).
+- Tasks are treated one by one: no dependencies or team capacity; not connected to Jira.
+
+## Data and licence
+
+`prepared_data/` and the saved models are derived from the TAWOS dataset (Tawosi et al., MSR 2022,
+https://github.com/SOLAR-group/TAWOS), released under the Apache License 2.0 — see `LICENSE-DATA`.
+Assignee and other personal columns were removed; no personal data is used. The tool is not for employee monitoring.
+
+## AI tools used
+
+Claude and ChatGPT helped with code, debugging and wording. Every number was checked against the notebook outputs.
