@@ -74,6 +74,14 @@ A typical prediction is about 4.6× too long or too short, so the dashboard alwa
 - Learned from open-source Jira projects (training up to 2016, test 2017–2019).
 - Tasks are treated one by one: no dependencies or team capacity; not connected to Jira.
 
+- The command-line tool (`predict_new_issue.py`) gives a P75 plan from one shared factor for all task types; the
+  dashboard uses a more precise P75 per task type, so the two P75 numbers can differ (e.g. for an Epic).
+
+## Contributors
+
+Adeebah (AI and data specialist), Husna (project manager) and Maryam (documentation lead). The repository was
+uploaded by Adeebah on behalf of the team; who did what is listed in the final report, section 13.1.
+
 ## Data and licence
 
 The code (notebooks, `app.py`, `scheduling_logic.py`, `predict_new_issue.py`) is released under the MIT License — see `LICENSE`.
