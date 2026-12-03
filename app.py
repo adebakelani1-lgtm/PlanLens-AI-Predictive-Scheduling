@@ -10,7 +10,7 @@ from scheduling_logic import (MAX_PLANNED_DAYS, build_schedule, example_tasks, p
                               recommendations)
 
 st.set_page_config(page_title="AI Predictive Scheduling", layout="wide")
-st.title("AI Predictive Scheduling")
+st.title("PlanLens – AI Predictive Scheduling")
 st.caption("Predicted task duration, overrun risk, Gantt chart and recommendations – "
            "learned from 202,134 past Jira tasks (TAWOS data).")
 st.info("**All durations are calendar days from the day a task is created until it is done, including waiting "
@@ -23,7 +23,7 @@ PRIORITIES = [""] + sorted(CARD["priority_map"])
 
 # ---------------------------------------------------------------- 1. input
 st.header("1. Your tasks")
-st.write("Edit the table: add, change or delete tasks. **Planned days** = the time you plan for the task.")
+st.write("**Example plan: edit it to try your own.** Add, change or delete tasks. **Planned days** = the time you plan for the task.")
 raw = st.data_editor(
     example_tasks(), num_rows="dynamic", width="stretch", key="tasks",
     column_config={
