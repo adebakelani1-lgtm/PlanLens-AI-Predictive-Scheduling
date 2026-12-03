@@ -48,7 +48,12 @@ The saved model must be loaded with **scikit-learn 1.9.0**.
 
 ## Data
 
-`TAWOS_raw.csv` (59 MB) is not in this repository. It comes from the public TAWOS dataset of Jira issues.
+`TAWOS_raw.csv` (59 MB) is not in this repository.
+
+**Notebook 01 and MySQL:** the first cells of notebook 01 import the original TAWOS SQL dump into a local MySQL
+database and export `TAWOS_raw.csv` (they need `pip install mysql-connector-python sqlalchemy jupyter` and a local
+MySQL server). If you already have `TAWOS_raw.csv`, skip those cells and start where the CSV is read. Notebooks 02–05,
+the dashboard and the command-line tool do not need MySQL. It comes from the public TAWOS dataset of Jira issues.
 Put it in the project folder to re-run notebook 01. Notebooks 02–05 run from `prepared_data/`.
 
 ## Main results (test set, 57,356 issues, June 2017 – October 2019)
