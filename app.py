@@ -129,7 +129,7 @@ with st.expander("About the predictions and their limits"):
         "different today.\n"
         "- Each task is treated on its own: the dashboard does not know if one task must wait for another, "
         "or how many people are available.\n"
-        "- The overrun risk is computed per task type from past tasks. On new data it was usually within a few "
-        "percentage points; it can be a few points too high or too low depending on the type.")
+        "- The overrun risk is computed per task type from past tasks. On test data it was within 9 percentage "
+        "points of what really happened in all 20 checks (at most 8.7), sometimes too high and sometimes too low.")
     st.dataframe(schedule[["Task", "Project", "Typical days", "Ridge days"]].rename(
         columns={"Ridge days": "Model (Ridge) days"}), width="stretch", hide_index=True)
